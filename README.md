@@ -1,8 +1,7 @@
 # Portafolio de trabajo · Nicolás Caballero
 
-Proyectos de desarrollo web, sistemas geográficos y automatización de audio.
-Cada carpeta incluye código e instrucciones de instalación. Son aplicaciones
-con servidor propio: GitHub aloja el código, no ejecuta PHP, PostgreSQL ni Python.
+Proyectos de desarrollo web, sistemas geográficos y automatización en Python.
+Cada carpeta incluye el código y las instrucciones para ejecutar el proyecto.
 
 | Proyecto | Qué resuelve | Tecnologías |
 |---|---|---|
@@ -10,6 +9,7 @@ con servidor propio: GitHub aloja el código, no ejecuta PHP, PostgreSQL ni Pyth
 | [MapHub](proyectos/maphub) | Registro y atención de incidencias con patrullas en un mapa | Vue 3, Leaflet, PHP, PostgreSQL/PostGIS |
 | [Ocelote](proyectos/ocelote) | Foro estudiantil con comunidades, misiones, logros y tienda de avatares | Python, SQLite, JavaScript |
 | [Transcriptor de audios](proyectos/transcriptor) | Conversión local de audio a texto y subtítulos | Python, faster-whisper |
+| [Automatización en Python](proyectos/automatizacion-python) | Convierte datos mensuales de Quantum en reportes editables de Word | Python, python-docx |
 
 ## MapHub
 

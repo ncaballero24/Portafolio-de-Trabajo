@@ -1,0 +1,17 @@
+{
+  "organizacion": "Quantum · Ejemplo ficticio",
+  "numero": "01",
+  "fecha_entrega": "1 de octubre de 2026",
+  "periodo": "Septiembre de 2026",
+  "resumen": "Durante el mes se organizó el calendario editorial y se prepararon las publicaciones de prueba.",
+  "secciones": [
+    {
+      "titulo": "Actividades realizadas",
+      "puntos": ["Se revisaron cuatro borradores.", "Se actualizó la lista de categorías de la gaceta."]
+    },
+    {
+      "titulo": "Próximos pasos",
+      "puntos": ["Revisar el calendario de publicación del siguiente mes."]
+    }
+  ]
+}
