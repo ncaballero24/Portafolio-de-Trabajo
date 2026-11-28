@@ -1139,10 +1139,59 @@
 .avatar-composed .character-stage { height: 170%; width:170%; left:-35%; top:-30%; }
 .wardrobe-preview .large-avatar { width:240px; height:240px; }
 .wardrobe-preview .character-stage,.shop-avatar .character-stage { width:100%;height:100%;left:0;top:0; }
-.avatar-composed.shop-avatar { display:block;width:100%;height:150px;border-radius:12px; }
+.avatar-composed.shop-avatar {
+  display: block;
+  width: min(140px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 720px) {
+  .avatar-composed.shop-avatar { width: min(110px, 100%); }
+}
 .avatar-composed .layer-outfit { transform:none; }
 .layer-accessory:has([aria-label="Alas"]) { z-index:-1; }
 .character-stage { isolation:isolate; }
 @media(max-width:600px) { .wardrobe-preview .large-avatar {width:210px;height:210px;} }
 
 .character-layer.layer-behind { z-index:-1; }
+.brand-logo { display: block; width: clamp(108px, 18vw, 190px); height: auto; }
+.avatar-scene {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #163d36;
+  cursor: pointer;
+}
+.avatar-scene:focus-visible { outline: 3px solid #ad6911; outline-offset: 3px; }
+.wardrobe-preview { width: min(320px, 100%); flex-shrink: 0; }
+.profile-banner .profile-avatar { width: min(240px, 100%); padding: 0; }
+.scene-landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: cetito-landscape 14s ease-in-out infinite alternate; }
+.scene-cetito { position: absolute; height: 94%; aspect-ratio: 1; bottom: 3%; left: 50%; translate: -50%; }
+.scene-cetito > .avatar { width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; }
+.scene-cetito .character-stage { width: 100%; height: 100%; left: 0; top: 0; transform-origin: 50% 90%; animation: cetito-idle 3.5s ease-in-out infinite; }
+.scene-shadow { position: absolute; width: 27%; height: 7%; bottom: 7%; left: 36.5%; border-radius: 50%; background: #081b1b55; filter: blur(2px); }
+.scene-greeting { position: absolute; top: 10%; right: 6%; padding: .3em .6em; border-radius: .65em; background: #fff9e7; color: #651028; box-shadow: 0 2px 0 #65102840; font-size: .85rem; font-weight: 800; opacity: 0; }
+.scene-sparkles { position: absolute; inset: 0; }
+.scene-sparkles i { position: absolute; width: 6px; height: 6px; background: #fff3a5; box-shadow: 0 0 7px #fff1a0; rotate: 45deg; animation: cetito-spark 4s ease-in-out infinite; }
+.scene-sparkles i:nth-child(1) { left: 18%; top: 52%; }
+.scene-sparkles i:nth-child(2) { left: 77%; top: 42%; animation-delay: -1.2s; }
+.scene-sparkles i:nth-child(3) { left: 85%; top: 72%; animation-delay: -2.3s; }
+.scene-greet .character-stage { animation: cetito-hop .65s ease-in-out; }
+.scene-greet .scene-shadow { animation: cetito-shadow .65s ease-in-out; }
+.scene-greet .scene-greeting { opacity: 1; }
+@keyframes cetito-landscape { to { transform: scale(1.055) translateX(1%); } }
+@keyframes cetito-idle { 50% { transform: scaleY(.975) rotate(-1.5deg); } }
+@keyframes cetito-spark { 0%,100% { opacity: .15; } 50% { opacity: .9; transform: translate(-7px,-12px); } }
+@keyframes cetito-hop { 18% { transform: scale(1.07,.91); } 50% { transform: translateY(-13%) rotate(-7deg); } 80% { transform: scale(1.05,.93); } }
+@keyframes cetito-shadow { 50% { transform: scale(.65); opacity: .55; } }
+@media (max-width: 600px) { .profile-banner { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .avatar-scene * { animation: none !important; } }

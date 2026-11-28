@@ -6,13 +6,19 @@ Foro estudiantil funcional, con interfaz en español e identidad guinda, dorada 
 
 Requiere Python 3.12 o posterior. No necesita instalar paquetes.
 
-En Windows, abre `iniciar.cmd`. También puedes ejecutar desde esta carpeta:
+En Windows, abre `iniciar.cmd` con doble clic. Mostrará la dirección de la
+computadora y las direcciones de red. Conecta el celular al mismo Wi-Fi y abre
+la dirección de la red Wi-Fi que termina en `:8000`.
+
+En la computadora abre `http://127.0.0.1:8000`. Mantén abierta la terminal del
+servidor mientras lo uses. Para detenerlo, presiona Ctrl+C. La base se crea
+automáticamente en `data/ocelote.sqlite3` y conserva la información entre reinicios.
+
+Si prefieres iniciarlo desde la terminal, ejecuta en esta carpeta:
 
 ```powershell
-python server.py
+python server.py --host 0.0.0.0 --port 8000
 ```
-
-Abre http://127.0.0.1:8000 en el navegador. Mantén abierta la terminal del servidor. Para detenerlo, presiona Ctrl+C. La base se crea automáticamente en `data/ocelote.sqlite3` y conserva la información entre reinicios.
 
 ## Administrador
 
@@ -135,3 +141,11 @@ Ropa, peinados, sombreros, accesorios y objetos se combinan sobre el mismo cuerp
 Reinicia el servidor después de actualizar para cargar el catálogo nuevo y recarga
 la página. Conserva siempre `data/`: no necesitas crear otra cuenta ni configurar
 otra contraseña de administrador.
+
+## Cetito y fondos
+
+La tienda incluye 12 conjuntos nuevos de Cetito y 6 fondos. La pradera de montaña
+es gratuita y aparece por defecto. Equipa un fondo por separado en **Tienda y avatar**.
+Los accesorios de cabello anteriores ya no aparecen. Para combinar ropa y accesorios
+sueltos, equipa una base clásica. Toca a Cetito en el inicio, perfil o vestidor para
+saludarlo. Reinicia el servidor para cargar el catálogo nuevo y conserva `data/`.

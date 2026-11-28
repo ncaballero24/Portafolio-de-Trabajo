@@ -23,16 +23,18 @@ La integración con equipos GPS reales requiere configurar un proveedor.
 
 Foro adaptable a celulares con publicaciones, comentarios, perfiles, comunidades,
 moderación administrativa y tutorial animado. Incluye misiones, oro, niveles,
-rachas y cosméticos desbloqueables. Se ejecuta localmente con Python sin paquetes adicionales.
+rachas y cosméticos desbloqueables. Cetito reacciona al tocarlo y puede usar
+12 conjuntos y seis fondos nuevos. En Windows, `iniciar.cmd` muestra las
+direcciones para abrir el foro en la computadora y en el celular por Wi-Fi.
 
 [Instalación y configuración del administrador](proyectos/ocelote/README.md)
 
-![Vestidor de ocelotes personalizables](docs/ocelote-avatares.png)
+![Cetito saludando en su escenario](docs/ocelote-cetito.png)
 
 ## Alcance de esta entrega
 
 - Código y esquemas de instalación, sin contraseñas, respaldos, audios privados ni publicaciones de usuarios.
-- Ocelote: 10 pruebas de foro y economía aprobadas; se excluyen la base de alumnos y las credenciales de ejecución.
+- Ocelote: 11 pruebas de foro y economía aprobadas; se excluyen la base de alumnos y las credenciales de ejecución.
 - MapHub: flujo crear, asignar, resolver y consultar historial verificado con una base aislada; control de duplicados y permisos.
 - Quantum: revisión de sintaxis PHP; esta copia no incluye contenido editorial ni una base de producción.
 - Transcriptor: pruebas de exportación TXT, JSON y SRT; no se incluyen grabaciones privadas ni modelos descargados.

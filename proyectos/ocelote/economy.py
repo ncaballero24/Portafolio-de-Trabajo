@@ -44,7 +44,7 @@ from pathlib import Path
 CATALOG = json.loads(
     Path(__file__).with_name("catalog.json").read_text(encoding="utf8")
 )
-SLOTS = ("avatar", "hair", "hat", "outfit", "accessory", "object")
+SLOTS = ("avatar", "hat", "outfit", "accessory", "object", "background")
 
 
 def local_day():
@@ -272,6 +272,7 @@ def shop_view(c, uid):
             affordable=user["gold"] >= item["price"],
         )
         for item in CATALOG
+        if not item.get("retired") or item["id"] in owned
     ]
 
 
@@ -283,7 +284,7 @@ def appearance(c, uid):
     return {
         item["slot"]: {
             key: item.get(key)
-            for key in ("id", "name", "asset", "rect", "placement", "slot", "preset")
+            for key in ("id", "name", "asset", "rect", "placement", "slot", "preset", "complete", "tint")
         }
         for item in CATALOG
         if item["id"] in ids
@@ -292,7 +293,7 @@ def appearance(c, uid):
 
 def buy(c, uid, item_id):
     item = next((item for item in shop_view(c, uid) if item["id"] == item_id), None)
-    if not item or not item["available"] or not item["asset"]:
+    if not item or item.get("retired") or not item["available"] or not item["asset"]:
         raise ValueError("Este diseño todavía no está disponible.")
     if item["owned"]:
         raise ValueError("Este artículo ya está en tu inventario.")

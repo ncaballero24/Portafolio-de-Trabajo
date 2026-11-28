@@ -60,8 +60,8 @@ const TOUR_STEPS = [
 ];
 
 const SLOT_LABELS = {
-  avatar: "Avatares",
-  hair: "Peinados",
+  avatar: "Avatares y conjuntos",
+  background: "Fondos",
   hat: "Sombreros",
   outfit: "Ropa",
   accessory: "Accesorios",
@@ -80,8 +80,10 @@ function spriteMarkup(item, className = "") {
 function avatarMarkup(user, extraClass = "") {
   const selected = user.appearance || {};
   const appearance = { ...(selected.avatar?.preset || {}), ...selected };
-  const base = { asset: "/assets/shop/ocelote-base.png", name: "Tu ocelote" };
-  const layers = ["outfit", "hair", "hat", "accessory", "object"]
+  const fullLook = selected.avatar?.complete;
+  const base = selected.avatar || { asset: "/assets/shop/ocelote-base.png", name: "Tu ocelote" };
+  const slots = fullLook ? [] : ["outfit", "hat", "accessory", "object"];
+  const layers = slots
     .map((slot) => {
       const item = appearance[slot];
       if (!item) return "";
@@ -89,7 +91,22 @@ function avatarMarkup(user, extraClass = "") {
       return `<span class="character-layer layer-${slot}${item.id === "hat_11" ? " layer-behind" : ""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${spriteMarkup(item, "layer-sprite")}</span>`;
     })
     .join("");
-  return `<span class="avatar avatar-composed ${extraClass}"><span class="character-stage">${spriteMarkup(base, "character-base")}${layers}</span></span>`;
+  return `<span class="avatar avatar-composed ${extraClass}"><span class="character-stage"${base.tint ? ` style="filter:${esc(base.tint)}"` : ""}>${spriteMarkup(base, "character-base")}${layers}</span></span>`;
+}
+
+function avatarScene(user = {}) {
+  const background = user.appearance?.background || {
+    asset: "/assets/shop/cetito/fondo-1.png",
+    name: "Pradera de montaña",
+  };
+  return /* HTML */ `<button type="button" class="avatar-scene" data-action="greet-avatar"
+    aria-label="Saludar a Cetito en ${esc(background.name)}">
+    <img class="scene-landscape" src="${esc(background.asset)}" alt="" />
+    <span class="scene-sparkles" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="scene-shadow" aria-hidden="true"></span>
+    <span class="scene-cetito">${avatarMarkup(user)}</span>
+    <span class="scene-greeting" aria-hidden="true">¡Hola!</span>
+  </button>`;
 }
 
 function startTour() {
@@ -307,7 +324,9 @@ function renderShop() {
   const user = state.user;
   const items = user.shop.filter(
     (item) =>
-      shopFilter === "all" || (shopFilter === "owned" ? item.owned : item.slot === shopFilter),
+      shopFilter === "owned"
+        ? item.owned
+        : !item.retired && (shopFilter === "all" || item.slot === shopFilter),
   );
   const owned = user.shop.filter((item) => item.owned);
   const equipped = owned.filter((item) => item.equipped);
@@ -318,7 +337,7 @@ function renderShop() {
       "Personaliza tu perfil con lo que consigues participando.",
     )}
     <section class="wardrobe-banner">
-      <div class="wardrobe-preview">${avatarMarkup(user, "large-avatar")}</div>
+      <div class="wardrobe-preview">${avatarScene(user)}</div>
       <div class="wardrobe-copy">
         <div class="eyebrow">TU VESTIDOR</div>
         <h2>${esc(user.name)}</h2>
@@ -328,8 +347,7 @@ function renderShop() {
             : "Tu apariencia original"}
         </p>
         <p class="wardrobe-hint">
-          Tu ocelote puede combinar peinados, sombreros, ropa, accesorios y objetos.
-          Tus compras y desbloqueos anteriores se conservan.
+          Toca a Cetito para saludarlo. Los conjuntos del ZIP llevan sus propias piezas y puedes combinarlos con cualquier fondo. Elige una base clásica para usar accesorios sueltos.
         </p>
         <small>Nivel ${user.level} · Mejor racha: ${user.best_streak} días</small>
         ${equipped.length
@@ -355,8 +373,8 @@ function renderShop() {
     <div class="tabs shop-tabs">
       ${[
         ["all", "Toda la colección"],
-        ["avatar", "Avatares"],
-        ["hair", "Peinados"],
+        ["avatar", SLOT_LABELS.avatar],
+        ["background", SLOT_LABELS.background],
         ["hat", "Sombreros"],
         ["outfit", "Ropa"],
         ["accessory", "Accesorios"],
@@ -504,6 +522,7 @@ document.addEventListener("click", async (event) => {
   const action = button.dataset.action;
   if (
     ![
+      "greet-avatar",
       "tour",
       "tour-next",
       "tour-back",
@@ -519,6 +538,15 @@ document.addEventListener("click", async (event) => {
     return;
   event.stopImmediatePropagation();
   try {
+    if (action === "greet-avatar") {
+      button.classList.remove("scene-greet");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        button.classList.add("scene-greet");
+        clearTimeout(button.greetingTimer);
+        button.greetingTimer = setTimeout(() => button.classList.remove("scene-greet"), 950);
+      }));
+      return;
+    }
     if (action === "tour") return startTour();
     if (action.startsWith("tour-")) {
       tourShowAgain = Boolean($("#tour-again")?.checked);

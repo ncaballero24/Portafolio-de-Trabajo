@@ -136,8 +136,8 @@ class EconomyTests(unittest.TestCase):
 
     def test_purchase_eligibility_inventory_and_equipment(self):
         item = dict(
-            economy.CATALOG[0],
-            available=True,
+            next(item for item in economy.CATALOG if item["id"] == "cetito_07"),
+            available=True, price=120,
             asset="/assets/shop/test.svg",
             level=3,
             streak=3,
@@ -172,7 +172,7 @@ class EconomyTests(unittest.TestCase):
             self.assertEqual(self.run_db(lambda c: economy.appearance(c, self.uid)), {})
 
     def test_concurrent_purchase_charges_once(self):
-        item = dict(economy.CATALOG[0], available=True, asset="/assets/shop/test.svg")
+        item = dict(next(item for item in economy.CATALOG if item["id"] == "cetito_07"), available=True, price=120, asset="/assets/shop/test.svg")
         self.run_db(
             lambda c: c.execute("UPDATE users SET gold=200 WHERE id=?", (self.uid,))
         )
@@ -192,21 +192,40 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(self.user()["gold"], 80)
 
     def test_catalog_assets_and_multiple_equipment_slots(self):
-        self.assertEqual(len(economy.CATALOG), 64)
-        self.assertEqual(len({item["id"] for item in economy.CATALOG}), 64)
+        self.assertEqual(len(economy.CATALOG), 70)
+        self.assertEqual(len({item["id"] for item in economy.CATALOG}), 70)
+        self.assertNotIn("hair", {item["slot"] for item in economy.CATALOG})
         for item in economy.CATALOG:
             asset = Path(server.__file__).parent / "static" / item["asset"].lstrip("/")
             self.assertTrue(asset.is_file(), item["id"])
         self.run_db(lambda c: c.execute("UPDATE users SET gold=1000 WHERE id=?", (self.uid,)))
-        for item_id, slot in [("base_short", "avatar"), ("hair_01", "hair"), ("outfit_01", "outfit"), ("accessory_01", "accessory")]:
+        for item_id, slot in [("cetito_06", "avatar"), ("fondo_01", "background"), ("outfit_01", "outfit"), ("accessory_01", "accessory")]:
             self.run_db(lambda c: economy.buy(c, self.uid, item_id))
             self.run_db(lambda c: economy.equip(c, self.uid, slot, item_id))
-        self.assertEqual(self.user()["gold"], 760)
+        self.assertEqual(self.user()["gold"], 730)
         appearance = self.run_db(lambda c: economy.appearance(c, self.uid))
-        self.assertEqual(set(appearance), {"avatar", "hair", "outfit", "accessory"})
-        self.assertIsNotNone(appearance["hair"]["rect"])
+        self.assertEqual(set(appearance), {"avatar", "background", "outfit", "accessory"})
+        self.assertTrue(appearance["avatar"]["complete"])
+        self.assertEqual(appearance["background"]["id"], "fondo_01")
         self.run_db(lambda c: economy.equip(c, self.uid, "outfit", ""))
         self.assertEqual(len(self.run_db(lambda c: economy.appearance(c, self.uid))), 3)
+
+    def test_retired_duplicate_is_only_visible_to_existing_owner(self):
+        duplicate = "look_guinda"
+        catalog = self.run_db(lambda c: economy.shop_view(c, self.uid))
+        ids = {item["id"] for item in catalog}
+        self.assertFalse({"look_guinda", "look_crema"} & ids)
+        self.assertTrue({"outfit_01", "outfit_04"} <= ids)
+        with self.assertRaisesRegex(ValueError, "disponible"):
+            self.run_db(lambda c: economy.buy(c, self.uid, duplicate))
+        self.run_db(lambda c: c.execute(
+            "INSERT INTO inventory(user_id,item_id,paid) VALUES(?,?,?)",
+            (self.uid, duplicate, 120),
+        ))
+        self.run_db(lambda c: economy.equip(c, self.uid, "avatar", duplicate))
+        catalog = self.run_db(lambda c: economy.shop_view(c, self.uid))
+        item = next(item for item in catalog if item["id"] == duplicate)
+        self.assertTrue(item["retired"] and item["owned"] and item["equipped"])
 
     def test_pending_art_cannot_be_sold(self):
         self.run_db(

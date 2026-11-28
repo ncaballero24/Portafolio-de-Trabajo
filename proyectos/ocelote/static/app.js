@@ -235,12 +235,7 @@ function renderRight() {
         <h2>🐾 Tu compañero</h2>
         <a href="#perfil">${u ? "Nivel " + u.level : "Conócelo"}</a>
       </div>
-      <div
-        class="companion"
-        role="img"
-        aria-label="Ocelote de la comunidad, ilustración de referencia"
-      ></div>
-      <div class="pet-caption"><span>♥ ♥ ♥</span><span>Siempre en tu equipo.</span></div>
+      ${avatarScene(u || {})}
     </section>
     <section class="card announcement">
       <div class="eyebrow">HECHO POR Y PARA ESTUDIANTES</div>
@@ -490,7 +485,7 @@ function renderProfile() {
   $("#main").innerHTML =
     heading("Mi perfil", "Cada aporte cuenta en tu aventura.") +
     /* HTML */ `<section class="profile-banner">
-        <div class="profile-avatar">${avatarMarkup(u, "large-avatar")}</div>
+        <div class="profile-avatar">${avatarScene(u)}</div>
         <div>
           <h2>${esc(u.name)}</h2>
           <p>Nivel ${u.level} · Ocelote ${u.level < 5 ? "explorador" : "aventurero"}</p>
